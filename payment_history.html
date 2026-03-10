@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container-fluid px-4">
+
+    <!-- Page Title -->
+    <div class="d-flex justify-content-between align-items-center mt-4 mb-3">
+        <h3 class="fw-bold text-primary">
+            <i class="bi bi-cash-coin me-2"></i> Payment History
+        </h3>
+    </div>
+
+    <!-- Payment Table Card -->
+    <div class="card shadow-sm border-0 rounded-4">
+        <div class="card-body p-0">
+
+            <table class="table table-hover align-middle text-center mb-0">
+                <thead class="table-primary">
+                    <tr>
+                        <th>#</th>
+                        <th>Month</th>
+                        <th>Amount (₹)</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for p in payments %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td>{{ p.billing_month }}</td>
+                        <td class="fw-semibold text-success">
+                            ₹ {{ p.amount }}
+                        </td>
+                        <td>
+                            <i class="bi bi-calendar-event me-1 text-secondary"></i> 
+                            {{ p.payment_date }}
+                        </td>
+                        <td>
+                            {% if p.status == 'Paid' %}
+                                <span class="badge bg-success px-3 py-2 rounded-pill">
+                                    <i class="bi bi-check-circle me-1"></i> Paid
+                                </span>
+                            {% else %}
+                                <span class="badge bg-danger px-3 py-2 rounded-pill">
+                                    <i class="bi bi-x-circle me-1"></i> Failed
+                                </span>
+                            {% endif %}
+                        </td>
+                    </tr>
+
+                    {% else %}
+                    <tr>
+                        <td colspan="5" class="text-muted py-4">
+                            <i class="bi bi-receipt-cutoff fs-4"></i><br>
+                            No payment records found
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+
+        </div>
+    </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,72 @@
+:root{
+  --accent:#00a3ff;
+  --muted:#6b7280;
+  --card:#ffffff;
+  --glass: rgba(255,255,255,0.7);
+  --radius:12px;
+  --shadow: 0 6px 20px rgba(20,20,50,0.08);
+  --soft-shadow: 0 4px 14px rgba(20,20,50,0.04);
+}
+
+*{font-family: 'Poppins', sans-serif;}
+body { background: linear-gradient(180deg, #f6fbff 0%, #f3f7fb 100%); color:#1f2937; }
+
+/* Navbar */
+.navbar { background: linear-gradient(90deg, rgba(0,163,255,0.95), rgba(10,130,200,0.95)); }
+.brand-title { font-weight:600; color:#0066ff; }
+.brand-title .text-accent { color: rgba(255, 255, 255, 0.733); }
+.brand-icon { font-size:18px; margin-right:4px; }
+
+/* Cards / general */
+.card { border: none; background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); }
+.card-header { background: transparent; border-bottom: none; }
+
+/* Dashboard summary card style */
+.card .h3, .card .h4 { margin: 0; font-weight:700; }
+.card .text-muted { color: var(--muted); }
+
+/* Accent colors */
+.text-accent { color: var(--accent); }
+
+/* Buttons */
+.btn-outline-primary { border-color: rgba(0,163,255,0.15); color: var(--accent); }
+.btn-outline-primary:hover { background: var(--accent); color: #fff; }
+
+/* Tables */
+.table thead th { background: transparent; font-weight:600; color:#374151; }
+.table-sm td, .table-sm th { padding: 10px; }
+
+/* Footer */
+.site-footer { background: #ffffff; border-top: 1px solid rgba(15,15,15,0.04); position: sticky; bottom:0; width:100%; margin-top: 30px; box-shadow: var(--soft-shadow); }
+
+/* Widgets alignment */
+.card .card-body { padding: 14px; }
+
+/* Revenue chart container fix */
+#revenueChart { width:100% !important; height:220px !important; }
+
+/* Small responsive adjustments */
+@media (max-width: 767px) {
+  .brand-title { font-size: 16px; }
+  main { padding: 10px; }
+  .site-footer { font-size: 12px; padding: 8px 0; }
+}
+
+.navbar .nav-link {
+    color: #1e293b !important;   /* Dark blue/gray */
+    font-weight: 600;
+    font-size: 15px;
+}
+
+.navbar .nav-link:hover {
+    color: #2563eb !important;   /* Blue on hover */
+}
+
+.brand-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #2563eb;   /* Same blue */
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}

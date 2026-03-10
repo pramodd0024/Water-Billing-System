@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<!-- Fullscreen Center Layout -->
+<div class="login-wrapper d-flex justify-content-center align-items-center">
+    <div class="login-card shadow-lg rounded-4 p-4">
+
+        <!-- Logo + Title -->
+        <div class="text-center mb-3">
+            <div class="login-icon mb-2">
+                <i class="bi bi-person-circle text-primary"></i>
+            </div>
+            <h3 class="fw-bold text-primary mb-1">Welcome Back</h3>
+            <p class="text-muted small">Login to continue to Admin Panel</p>
+        </div>
+
+        <!-- Login Form -->
+        <form method="POST" action="{{ url_for('login') }}">
+
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Username</label>
+                <input type="text" class="form-control rounded-3 shadow-sm"
+                       name="username" placeholder="Enter username" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Password</label>
+                <input type="password" class="form-control rounded-3 shadow-sm"
+                       name="password" placeholder="Enter password" required>
+            </div>
+
+            <div class="d-grid mb-3">
+                <button class="btn btn-primary rounded-3 py-2 fw-semibold">
+                    Login
+                </button>
+            </div>
+
+            <div class="d-flex justify-content-between small">
+                <a href="{{ url_for('forgot_password') }}" class="text-decoration-none">Forgot Password?</a>
+                <a href="{{ url_for('register') }}" class="text-decoration-none">Create Account</a>
+            </div>
+        </form>
+
+        <div class="text-center mt-3 small text-muted">
+            Water Billing System • Admin Login
+        </div>
+    </div>
+</div>
+
+<!-- Premium Login Styling -->
+<style>
+    .login-wrapper {
+        min-height: 90vh;
+        background: linear-gradient(135deg, #e2ecff 0%, #f5f8ff 100%);
+        padding: 20px;
+    }
+
+    .login-card {
+        width: 100%;
+        max-width: 420px;
+        background: #ffffffaa;
+        backdrop-filter: blur(10px);
+        border: 1px solid #e8efff;
+    }
+
+    .login-icon i {
+        font-size: 60px;
+    }
+
+    .form-control {
+        border: 1px solid #dce3f5;
+    }
+
+    .form-control:focus {
+        border-color: #4e73df;
+        box-shadow: 0 0 0 .15rem rgba(78, 115, 223, 0.25);
+    }
+
+    button.btn-primary {
+        background: linear-gradient(135deg, #4e73df, #3354c7);
+    }
+
+    button.btn-primary:hover {
+        background: linear-gradient(135deg, #3d5fc2, #253f9c);
+    }
+</style>
+
+{% endblock %}

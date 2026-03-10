@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Invoice</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+    body {
+        font-family: 'Roboto', Arial, sans-serif;
+        margin: 40px;
+        background-color: #f8f9fa;
+    }
+    .invoice-container {
+        max-width: 750px;
+        margin: 0 auto;
+        background: #fff;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    }
+    .header {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+    .header h1 {
+        margin: 0;
+        font-weight: 700;
+        color: #0d6efd;
+    }
+    .company-info {
+        font-size: 13px;
+        color: #555;
+        margin-top: 5px;
+    }
+    .section {
+        margin-bottom: 25px;
+    }
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+    }
+    th, td {
+        border: 1px solid #ddd;
+        padding: 10px;
+    }
+    th {
+        background: #0d6efd;
+        color: #fff;
+        text-align: left;
+    }
+    tr:nth-child(even) {
+        background: #f1f3f5;
+    }
+    .no-border td {
+        border: none;
+        padding: 5px 0;
+    }
+    .right {
+        text-align: right;
+    }
+    .bold {
+        font-weight: 700;
+    }
+    .terms {
+        font-size: 13px;
+        color: #555;
+        margin-top: 20px;
+    }
+</style>
+</head>
+<body>
+
+<div class="invoice-container">
+    <div class="header">
+        <h1>Municipal Water Supply Dept.</h1>
+        <div class="company-info">
+            123 Main Street, City - 123456<br>
+            Phone: +91 9876543210 | Email: info@waterdept.com
+        </div>
+    </div>
+
+    <table class="section">
+        <tr><th>Invoice No:</th><td>#4</td></tr>
+        <tr><th>Invoice Date:</th><td>2025-11-04 10:44:28</td></tr>
+        <tr><th>Billing Month:</th><td>Feb 2025</td></tr>
+        <tr><th>Due Date:</th><td>Within 15 Days</td></tr>
+    </table>
+
+    <table class="section">
+        <tr><th colspan="2">BILL TO:</th></tr>
+        <tr><td>Name:</td><td>Pramod Devtarase</td></tr>
+        <tr><td>Address:</td><td>Pune</td></tr>
+        <tr><td>Contact:</td><td>7448066695</td></tr>
+        <tr><td>Meter No:</td><td>MTR001</td></tr>
+    </table>
+
+    <table class="section">
+        <tr>
+            <th>DESCRIPTION</th>
+            <th>PREVIOUS</th>
+            <th>CURRENT</th>
+            <th>UNITS</th>
+            <th>RATE/UNIT (₹)</th>
+            <th>AMOUNT (₹)</th>
+        </tr>
+        <tr>
+            <td>Water Consumption</td>
+            <td>0</td>
+            <td>0</td>
+            <td>10.00</td>
+            <td>10.00</td>
+            <td>100.00</td>
+        </tr>
+    </table>
+
+    <table class="section">
+        <tr class="no-border"><td class="right">Subtotal</td><td class="right">100.00</td></tr>
+        <tr class="no-border"><td class="right">GST (5%)</td><td class="right">5.00</td></tr>
+        <tr class="no-border bold"><td class="right">Total Due</td><td class="right">105.00</td></tr>
+    </table>
+
+    <p class="terms"><strong>Terms & Instructions:</strong><br>
+       Payment due within 15 days of issue date.
+    </p>
+</div>
+
+</body>
+</html>

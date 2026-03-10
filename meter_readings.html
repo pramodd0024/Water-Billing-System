@@ -1,0 +1,177 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container mt-4">
+
+    <!-- Page Header -->
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <h3 class="text-primary mb-0 fw-bold">📊 Meter Readings</h3>
+            <small class="text-muted">View & manage all customer readings</small>
+        </div>
+
+        <button class="btn btn-primary shadow-sm rounded-3"
+                data-bs-toggle="modal" data-bs-target="#addReadingModal">
+            ➕ Add Reading
+        </button>
+    </div>
+
+    <!-- Table Card -->
+    <div class="card shadow-sm rounded-4 border-0">
+        <div class="card-header bg-white border-0 pt-3 pb-1">
+            <strong class="text-secondary">All Readings</strong>
+        </div>
+
+        <div class="card-body p-0">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0 align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>#</th>
+                    <th>Customer</th>
+                    <th>Meter No</th>
+                    <th>Month</th>
+                    <th>Previous</th>
+                    <th>Current</th>
+                    <th>Units</th>
+                    <th>Bill Amount (₹)</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for r in readings %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ r.customer_name }}</td>
+                    <td>{{ r.meter_number }}</td>
+                    <td>{{ r.billing_month }}</td>
+                    <td>{{ r.previous_reading }}</td>
+                    <td>{{ r.current_reading }}</td>
+
+                    <!-- Units -->
+                    <td class="fw-semibold text-success">
+                        ⚡ {{ r.units_consumed }}
+                    </td>
+
+                    <!-- Bill Amount -->
+                    <td class="fw-bold text-primary">
+                        ₹ {{ "%.2f"|format(r.bill_amount) }}
+                    </td>
+
+                    <!-- Actions -->
+                    <td class="text-end">
+                        <a href="{{ url_for('generate_bills', reading_id=r.id) }}"
+                           class="btn btn-sm btn-outline-primary rounded-3 me-1">
+                           💰 Bill
+                        </a>
+
+                        <a href="{{ url_for('delete_reading', id=r.id) }}"
+                           class="btn btn-sm btn-outline-danger rounded-3"
+                           onclick="return confirm('Are you sure?');">
+                           🗑️ Delete
+                        </a>
+                    </td>
+                </tr>
+                {% else %}
+                        <tr>
+                            <td colspan="8" class="text-center text-muted py-3">
+                                No readings found
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+   <!-- ================= Add Reading Modal ================= -->
+<div class="modal fade" id="addReadingModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-4 shadow">
+
+            <div class="modal-header bg-primary text-white rounded-top-4">
+                <h5 class="modal-title">Add Meter Reading</h5>
+                <button type="button" class="btn-close btn-close-white"
+                        data-bs-dismiss="modal"></button>
+            </div>
+
+            <form method="POST" action="{{ url_for('add_meter_reading') }}">
+                <div class="modal-body">
+
+                    <!-- Select Meter -->
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Select Meter</label>
+                        <select name="meter_id" id="meter_id" class="form-select rounded-3" required>
+                            <option value="">-- Select Meter --</option>
+                            {% for m in meters %}
+                            <option value="{{ m.meter_id }}">
+                                {{ m.customer_name }} ({{ m.meter_number }})
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <!-- Month -->
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Billing Month</label>
+                        <input type="month" name="billing_month" class="form-control rounded-3" required>
+                    </div>
+
+                    <!-- Previous Reading -->
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Previous Reading</label>
+
+                        <!-- FIXED: name added -->
+                        <input type="number" step="0.01" id="prevReading"
+                               name="prev_reading"
+                               class="form-control rounded-3" readonly>
+                    </div>
+
+                    <!-- Current Reading -->
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Current Reading</label>
+                        <input type="number" name="current_reading"
+                               class="form-control rounded-3" required>
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button>
+                    <button class="btn btn-primary rounded-3">Save Reading</button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Auto Fetch Previous Reading -->
+<script>
+document.getElementById('meter_id').addEventListener('change', function () {
+    const meterId = this.value;
+
+    if (meterId) {
+        fetch(`/get_previous/${meterId}`)
+            .then(res => res.json())
+            .then(data => {
+                document.getElementById('prevReading').value =
+                    data.previous ? data.previous : 0;
+            })
+            .catch(() => {
+                document.getElementById('prevReading').value = 0;
+            });
+    } else {
+        document.getElementById('prevReading').value = "";
+    }
+});
+
+// Reset modal on close
+document.getElementById('addReadingModal')
+    .addEventListener('hidden.bs.modal', function () {
+        this.querySelector('form').reset();
+        document.getElementById('prevReading').value = "";
+    });
+</script>
+{% endblock %}

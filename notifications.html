@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container-fluid px-4">
+
+    <!-- Page Title -->
+    <div class="d-flex justify-content-between align-items-center mt-4 mb-3">
+        <h3 class="fw-bold text-primary">
+            <i class="bi bi-bell-fill me-2"></i> Notifications
+        </h3>
+    </div>
+
+    <!-- Notifications Card -->
+    <div class="card shadow-sm border-0 rounded-4">
+        <div class="card-body p-0">
+
+            <ul class="list-group list-group-flush">
+
+                {% for n in notifications %}
+                <li class="list-group-item py-3 px-4 d-flex justify-content-between align-items-start">
+
+                    <div class="d-flex">
+                        <div class="me-3">
+                            <span class="badge bg-primary rounded-circle p-3">
+                                <i class="bi bi-info-lg fs-6"></i>
+                            </span>
+                        </div>
+
+                        <div>
+                            <h6 class="fw-bold mb-1">{{ n.title }}</h6>
+                            <p class="text-muted small mb-0">{{ n.message }}</p>
+                        </div>
+                    </div>
+
+                    <div class="text-end text-muted small">
+                        <i class="bi bi-clock-history me-1"></i> {{ n.date }}
+                    </div>
+                </li>
+
+                {% else %}
+                <li class="list-group-item text-start py-4 text-muted">
+                <i class="bi bi-bell-slash fs-4"></i><br>
+                    🌊 <strong>Welcome to the Smart Water Billing System! 💧</strong><br>
+                    Experience the future of hassle-free water management — where tracking your bills, monitoring your water consumption, and managing payments is just a click away.<br><br>
+
+                    ✅ Instantly view and download receipts.<br>
+                    ✅ Keep track of past and current bills.<br>
+                    ✅ Receive real-time notifications for due dates and new bills.<br>
+                    ✅ Enjoy a seamless, secure, and user-friendly interface designed for your convenience.<br><br>
+
+                    <strong>Your water usage, your bills, your control — all in one place! 🚀</strong>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

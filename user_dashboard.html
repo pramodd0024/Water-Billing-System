@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container my-5">
+    <h3 class="mb-4 text-primary fw-bold">Welcome, {{ user_name }} 👋</h3>
+
+    <!-- Quick Stats -->
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card text-center shadow-lg rounded-4 p-4 border-0">
+                <h6 class="text-muted">Current Month Bill</h6>
+                <h3 class="text-danger fw-bold">₹{{ current_bill or 0 }}</h3>
+
+                {% if pending_bills > 0 %}
+                <button class="btn btn-danger mt-3 rounded-pill px-4"
+                        data-bs-toggle="modal"
+                        data-bs-target="#paymentModal">
+                    💳 Pay Now
+                </button>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card text-center shadow-lg rounded-4 p-4 border-0">
+                <h6 class="text-muted">Last Payment</h6>
+                {% if last_payment_amount %}
+                <h5 class="text-success fw-bold">
+                    ₹{{ last_payment_amount }}<br>
+                    <small class="text-muted">
+                        on {{ last_payment_date.strftime('%d-%m-%Y') if last_payment_date else '-' }}
+                    </small>
+                </h5>
+                {% else %}
+                <h5 class="text-muted fw-bold">No payments yet</h5>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card text-center shadow-lg rounded-4 p-4 border-0">
+                <h6 class="text-muted">Pending Bills</h6>
+                <h3 class="text-warning fw-bold">{{ pending_bills or 0 }}</h3>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bill History -->
+    <div class="card shadow-lg rounded-4 mt-5 p-3 border-0">
+        <h5 class="text-primary mb-3 fw-bold">Bill History 🧾</h5>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle text-center">
+                <thead class="table-primary">
+                    <tr>
+                        <th>Bill ID</th>
+                        <th>Month</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                        <th>Due Date</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for bill in bill_history %}
+                    <td>
+                        {% if bill.status == 'unpaid' %}
+                        <a href="{{ url_for('pay_bill', bill_id=bill.id) }}" class="btn btn-sm btn-success">Pay Now</a>
+                        <a href="{{ url_for('download_bill', bill_id=bill.id) }}" class="btn btn-sm btn-primary">Receipt</a>
+                        
+                    <form method="POST" action="{{ url_for('make_payment') }}" class="d-inline">
+                        <input type="hidden" name="bill_id" value="{{ bill.id }}">
+                        <input type="hidden" name="payment_mode" value="Cash">
+                        <button class="btn btn-sm btn-success rounded-pill px-3">
+                             Pay Now 💳
+                        </button>
+                    </form>
+                    {% else %}
+                        <a href="{{ url_for('download_bill', bill_id=bill.id) }}"
+                        class="btn btn-sm btn-primary rounded-pill px-3">
+                            Receipt 📄
+                    </a>
+            {% endif %}
+                </td>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- PAYMENT MODAL -->
+<div class="modal fade" id="paymentModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <form method="POST" action="{{ url_for('make_payment') }}">
+      <div class="modal-content rounded-4">
+        <div class="modal-header bg-primary text-white">
+          <h5 class="modal-title">💳 Pay Bill</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+
+        <div class="modal-body">
+          <div class="mb-3">
+            <label class="form-label">Payment Mode</label>
+            <select name="payment_mode" class="form-select" required>
+              <option value="">-- Select --</option>
+              <option value="UPI">UPI</option>
+              <option value="Cash">Cash</option>
+              <option value="Card">Card</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="submit" class="btn btn-success rounded-pill px-4">
+            Confirm Payment
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

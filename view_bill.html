@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container my-5">
+    <h3 class="mb-4 text-primary fw-bold">💧 My Water Bill</h3>
+
+    <!-- Month selection form -->
+    <div class="card shadow-sm rounded-4 p-4 border-0 mb-4">
+        <form method="POST" class="row g-3 align-items-end">
+            <div class="col-md-4">
+                <label for="month" class="form-label fw-bold">Select Month</label>
+                <input type="month" class="form-control" id="month" name="month" required>
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-primary w-100">Generate Bills</button>
+            </div>
+        </form>
+    </div>
+
+    {% if bills %}
+        {% for bill in bills %}
+        <div class="card shadow-lg rounded-4 p-4 border-0 mb-4">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <p><strong>Customer Name:</strong> {{ bill.customer_name }}</p>
+                    <p><strong>Bill Month:</strong> {{ bill.billing_month.strftime('%B %Y') if bill.billing_month else '-' }}</p>
+                    <p><strong>Units Used:</strong> {{ bill.units_consumed }}</p>
+                </div>
+                <div class="col-md-6">
+                    <p><strong>Amount (₹):</strong> <span class="fw-bold text-danger">₹{{ "{:,.2f}".format(bill.amount) }}</span></p>
+                    <p><strong>Due Date:</strong> {{ bill.due_date.strftime('%d-%m-%Y') if bill.due_date else '-' }}</p>
+                    <p><strong>Status:</strong>
+                       {% if bill.status|lower == 'paid' %}
+                       <span class="badge bg-success">Paid</span>
+                       {% else %}
+                       <span class="badge bg-danger">Unpaid</span>
+                       {% endif %}
+                    </p>
+                </div>
+            </div>
+
+            <hr class="my-4">
+
+            <div class="text-end">
+                <a href="/download_bill/{{ bill.id }}" class="btn btn-outline-primary btn-sm shadow-sm me-2">
+                    ⬇ Download PDF
+                </a>
+                {% if bill.status|lower != 'paid' %}
+                <a href="/pay_bill/{{ bill.id }}" class="btn btn-success btn-sm shadow-sm">
+                    💳 Pay Now
+                </a>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+    <div class="alert alert-info text-center mt-4 shadow-sm rounded-3">
+        No bills available right now.
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
